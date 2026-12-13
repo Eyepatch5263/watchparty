@@ -96,4 +96,29 @@ describe("SyncEngine buffering loop prevention", () => {
     expect(adapter.seek).not.toHaveBeenCalled();
     engine.destroy();
   });
+
+  it("deduplicates replayed chat.message events by messageId", () => {
+    const now = Date.now();
+    const { adapter } = createMockAdapter({
+      source: "youtube",
+      contentId: "abc",
+      title: "Test",
+      position: 10,
+      duration: 120,
+      playbackRate: 1,
+      status: "PLAYING",
+      buffering: false,
+      seeking: false,
+      ready: true,
+    });
+
+    const engine = new SyncEngine(adapter, vi.fn(), vi.fn());
+    const msg = { messageId: "msg-1", memberId: "m1", username: "Viewer", content: "hello", videoPosition: 10, createdAt: now };
+
+    engine.handleEnvelope({ v: 1, type: "chat.message", eventId: "ev-1", roomId: "ROOM1", sentAt: now, payload: msg });
+    engine.handleEnvelope({ v: 1, type: "chat.message", eventId: "ev-2", roomId: "ROOM1", sentAt: now, payload: msg });
+
+    expect(engine.getState().chat).toHaveLength(1);
+    engine.destroy();
+  });
 });

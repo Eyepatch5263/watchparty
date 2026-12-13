@@ -600,7 +600,7 @@ if (!(window as unknown as Record<string, boolean>)[LOADED_FLAG]) {
       };
       const copyInvite = () => {
         if (!room) return;
-        void navigator.clipboard.writeText(`${__WATCHPARTY_WEB_BASE__}/room/${room.code}`).then(() => {
+        void navigator.clipboard.writeText(room.code).then(() => {
           setCopied(true);
           window.setTimeout(() => setCopied(false), 1800);
         });
@@ -647,7 +647,7 @@ if (!(window as unknown as Record<string, boolean>)[LOADED_FLAG]) {
               <main>
                 {!room ? (
                   <div className="idle-card">
-                    <div className="idle-title">{snapshot.title || "YouTube video ready"}</div>
+                    <div className="idle-title">{snapshot.title || "Video ready"}</div>
                     <div>Open the Watch Party extension button in your toolbar to create or join a room.</div>
                   </div>
                 ) : (
@@ -677,7 +677,7 @@ if (!(window as unknown as Record<string, boolean>)[LOADED_FLAG]) {
                           </span>
                         </div>
                         <button className="invite-btn" onClick={copyInvite}>
-                          {copied ? "Copied!" : "Invite 🔗"}
+                          {copied ? "Copied!" : "Copy code"}
                         </button>
                       </div>
                     </div>
@@ -693,7 +693,7 @@ if (!(window as unknown as Record<string, boolean>)[LOADED_FLAG]) {
                         <div className="now-meta">
                           <div className="now-title">{snapshot.title}</div>
                           <div className="now-sub">
-                            YouTube · {snapshot.buffering ? "Buffering" : snapshot.status === "PLAYING" ? "Playing" : "Paused"}
+                            {snapshot.source === "youtube" ? "YouTube" : "HTML5 Video"} · {snapshot.buffering ? "Buffering" : snapshot.status === "PLAYING" ? "Playing" : "Paused"}
                           </div>
                         </div>
                       </div>
@@ -793,7 +793,12 @@ if (!(window as unknown as Record<string, boolean>)[LOADED_FLAG]) {
                       placeholder="Send a message..."
                       value={text}
                       onChange={(e) => setText(e.target.value)}
-                      onKeyDown={(e) => e.key === "Enter" && send()}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && !e.repeat) {
+                          e.preventDefault();
+                          send();
+                        }
+                      }}
                     />
                     <button className="send-btn" title="Send message" onClick={send}>
                       ➤
@@ -814,7 +819,8 @@ if (!(window as unknown as Record<string, boolean>)[LOADED_FLAG]) {
   chrome.runtime.onMessage.addListener((message: any, _sender: any, respond: any) => {
     if (message?.type === "GET_PLAYER_SNAPSHOT") {
       const adapter = ensureMounted();
-      respond({ snapshot: adapter ? adapter.getSnapshot() : null });
+      if (!adapter) return false;
+      respond({ snapshot: adapter.getSnapshot() });
       return true;
     }
     if (message?.type === "SESSION_UPDATED") {

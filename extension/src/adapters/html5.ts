@@ -6,7 +6,11 @@ const NATIVE_EVENTS: Record<string, LocalPlayerEvent> = {
 };
 
 function canonicalPageId(): string {
-  try { const url=new URL(location.href);return `${url.origin}${url.pathname}`.slice(0,512); } catch { return ""; }
+  try {
+    const url=new URL(location.href);
+    const base=window===window.top?`${url.origin}${url.pathname}${url.search}`:`${url.origin}${url.pathname}`;
+    return base.slice(0,512);
+  } catch { return ""; }
 }
 
 export function chooseActiveVideo(videos: HTMLVideoElement[] = Array.from(document.querySelectorAll("video"))): HTMLVideoElement | null {

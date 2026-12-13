@@ -22,7 +22,7 @@ export default defineConfig({
     },
   },
   define: {
-    __WATCHPARTY_API_BASE__: JSON.stringify(process.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8080"),
+    __WATCHPARTY_API_BASE__: JSON.stringify(process.env.VITE_API_BASE_URL ?? "https://watchparty-api-952112171794.asia-south1.run.app"),
     __WATCHPARTY_WEB_BASE__: JSON.stringify(process.env.VITE_WEB_BASE_URL ?? "http://localhost:3000"),
   },
 });

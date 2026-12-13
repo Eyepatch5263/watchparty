@@ -50,7 +50,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message?.type === "CREATE_ROOM" || message?.type === "JOIN_ROOM") {
     void (async () => {
       const snapshot = (message.snapshot as PlayerSnapshot | undefined) ?? (tabId === undefined ? undefined : players.get(tabId));
-      if (!snapshot?.contentId) throw new Error("Open a YouTube video first.");
+      if (!snapshot?.contentId) throw new Error("Open a YouTube or HTML5 video first.");
       const displayName = message.displayName || "Viewer";
       const result = message.type === "CREATE_ROOM"
         ? await post<RoomSession>("/v1/rooms", { source:snapshot.source, contentId:snapshot.contentId, title:snapshot.title, displayName, duration:snapshot.duration, creator:"extension" })

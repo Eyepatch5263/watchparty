@@ -8,6 +8,7 @@
     "https://www.youtube.com/*",
     "https://youtube.com/*",
     "https://youtu.be/*",
+    "https://watchparty-api-952112171794.asia-south1.run.app/*",
     "http://127.0.0.1:8080/*",
     "http://localhost:8080/*"
   ],

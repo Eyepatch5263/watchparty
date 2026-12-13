@@ -109,12 +109,14 @@ export class SyncEngine {
       }
       case "chat.message": {
         const message = envelope.payload as ChatMessage;
+        if (this.session.chat.some((item) => item.messageId === message.messageId)) break;
         this.session = { ...this.session, chat: [...this.session.chat, message].slice(-100) };
         this.emit();
         break;
       }
       case "reaction.broadcast": {
         const reaction = envelope.payload as Reaction;
+        if (this.session.reactions.some((item) => item.reactionId === reaction.reactionId)) break;
         this.session = { ...this.session, reactions: [...this.session.reactions, reaction].slice(-12) };
         this.emit();
         window.setTimeout(() => { this.session = { ...this.session, reactions: this.session.reactions.filter((item) => item.reactionId !== reaction.reactionId) }; this.emit(); }, 3500);
