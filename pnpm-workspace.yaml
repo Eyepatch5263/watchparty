@@ -1,0 +1,8 @@
+packages:
+  - "web"
+  - "extension"
+
+allowBuilds:
+  esbuild: true
+  "@swc/core": true
+  sharp: true

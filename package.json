@@ -1,0 +1,12 @@
+{
+  "name": "watch-party",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev:web": "pnpm --filter watchparty-web dev",
+    "build:web": "pnpm --filter watchparty-web build",
+    "build:extension": "pnpm --filter watchparty-extension build",
+    "test:extension": "pnpm --filter watchparty-extension test",
+    "test": "pnpm test:extension && cd backend && go test ./..."
+  }
+}

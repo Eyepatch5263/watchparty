@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Watch Party"},{"path":"/room/:code","title":"Watch Party room"}]}
